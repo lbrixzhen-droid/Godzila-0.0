@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Your Link</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:20px;font-family:Arial,Helvetica,sans-serif;
+  background:
+  radial-gradient(circle at 50% 0%, rgba(255,25,25,.28) 0%, transparent 38%),
+  radial-gradient(circle at 0% 100%, rgba(180,0,0,.22) 0%, transparent 35%),
+  radial-gradient(circle at 100% 60%, rgba(255,0,40,.12) 0%, transparent 32%),
+  linear-gradient(135deg,#050506 0%,#100709 48%,#050506 100%);
+background-attachment:fixed;
+  color:#fff;
+}
+.card{
+  width:min(440px,100%);padding:28px 22px;border:1px solid rgba(255,45,55,.38);
+  border-radius:22px;background:rgba(12,8,10,.94);
+  box-shadow:0 20px 70px rgba(0,0,0,.65), 0 0 45px rgba(220,0,20,.10);text-align:center;
+}
+.lock{font-size:54px;margin-bottom:8px}
+h1{font-size:26px;margin-bottom:8px}
+.sub{color:#aeb9cc;font-size:14px;line-height:1.5;margin-bottom:22px}
+.progress{height:8px;background:#241417;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#8b0000,#ff1e2d);transition:.35s}
+.task{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  padding:14px;margin:11px 0;border:1px solid rgba(255,45,55,.25);border-radius:14px;
+  background:rgba(25,10,12,.88);
+}
+.icon{font-size:25px;width:34px;text-align:center}
+.info{flex:1}.info strong{display:block;font-size:15px}.info span{color:#8896ad;font-size:12px}
+button{
+  border:0;border-radius:10px;padding:10px 13px;color:white;
+  font-weight:700;cursor:pointer;background:linear-gradient(135deg,#9b0000,#e60018);
+}
+button:hover{filter:brightness(1.1)}
+button.done{background:#1f9d63;cursor:default}
+.unlock{
+  width:100%;margin-top:18px;padding:14px;font-size:16px;
+  background:linear-gradient(90deg,#8f0000,#ff1628);opacity:.45;pointer-events:none;
+}
+.unlock.ready{opacity:1;pointer-events:auto}
+.note{font-size:11px;color:#71809a;margin-top:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="lock" id="lock">🔒</div>
+  <h1 id="title">LINK LOCKED</h1>
+  <p class="sub" id="subtitle">Complete all required steps to unlock your link.</p>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="task">
+    <div class="icon">▶️</div>
+    <div class="info">
+      <strong>Subscribe to NaughtyBoy</strong>
+      <span>@naughtyboy.5</span>
+    </div>
+    <button onclick="openTask(0)">SUBSCRIBE</button>
+  </div>
+
+  <div class="task">
+    <div class="icon">▶️</div>
+    <div class="info">
+      <strong>Subscribe to Gojidraw</strong>
+      <span>@gojidraw401</span>
+    </div>
+    <button onclick="openTask(1)">SUBSCRIBE</button>
+  </div>
+
+  <div class="task">
+    <div class="icon">💬</div>
+    <div class="info">
+      <strong>Join Discord</strong>
+      <span>Join the community</span>
+    </div>
+    <button onclick="openTask(2)">JOIN</button>
+  </div>
+
+  <button class="unlock" id="unlock" onclick="unlockLink()">🔓 UNLOCK LINK</button>
+
+  <p class="note">
+    You will be sent to the requested destination after completing the steps.
+  </p>
+</div>
+
+<script>
+const tasks = [
+  "https://youtube.com/@naughtyboy.5",
+  "https://youtube.com/@gojidraw401",
+  "https://discord.gg/pJPc8WbMu"
+];
+
+const completed = [false, false, false];
+
+function openTask(i){
+  window.open(tasks[i], "_blank", "noopener,noreferrer");
+
+  // This is a visit-based demo, not proof of a real subscription/join.
+  setTimeout(() => {
+    completed[i] = true;
+    const buttons = document.querySelectorAll(".task button");
+    buttons[i].textContent = "✓ DONE";
+    buttons[i].classList.add("done");
+    buttons[i].disabled = true;
+    updateProgress();
+  }, 1200);
+}
+
+function updateProgress(){
+  const count = completed.filter(Boolean).length;
+  document.getElementById("bar").style.width = (count / 3 * 100) + "%";
+
+  if(count === 3){
+    document.getElementById("lock").textContent = "🔓";
+    document.getElementById("title").textContent = "LINK UNLOCKED";
+    document.getElementById("subtitle").textContent = "All required steps are complete.";
+    document.getElementById("unlock").classList.add("ready");
+  }
+}
+
+function unlockLink(){
+  if(completed.every(Boolean)){
+    window.location.href =
+      "https://www.mediafire.com/file/syun4bxdc2j18fu/godzila.zip/file";
+  }
+}
+</script>
+</body>
+</html>
